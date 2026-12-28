@@ -22,6 +22,8 @@ public class MainActivity extends AppCompatActivity {
     public static final String EXTRA_DARK_MODE = "extra_dark_mode";
 
     private final int[] avatarDrawables = {
+            R.drawable.ic_dog,
+            R.drawable.ic_cat,
             android.R.drawable.sym_def_app_icon,
             android.R.drawable.ic_menu_camera,
             android.R.drawable.ic_menu_gallery,

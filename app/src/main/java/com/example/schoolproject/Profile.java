@@ -14,6 +14,16 @@ import androidx.appcompat.widget.SwitchCompat;
 
 public class Profile extends AppCompatActivity {
 
+    private final int[] avatarDrawables = {
+            R.drawable.ic_dog,
+            R.drawable.ic_cat,
+            android.R.drawable.sym_def_app_icon,
+            android.R.drawable.ic_menu_camera,
+            android.R.drawable.ic_menu_gallery,
+            android.R.drawable.ic_menu_myplaces
+    };
+    private int currentAvatarIndex = 0;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -22,6 +32,8 @@ public class Profile extends AppCompatActivity {
         LinearLayout previewRoot = findViewById(R.id.previewRoot);
         LinearLayout cardContainer = findViewById(R.id.cardContainer);
         ImageView ivAvatar = findViewById(R.id.ivPreviewAvatar);
+        ImageButton btnPreviewPrev = findViewById(R.id.btnPreviewPrev);
+        ImageButton btnPreviewNext = findViewById(R.id.btnPreviewNext);
         TextView tvName = findViewById(R.id.tvPreviewName);
         TextView tvStatus = findViewById(R.id.tvPreviewStatus);
         SwitchCompat swActive = findViewById(R.id.swActive);
@@ -42,7 +54,30 @@ public class Profile extends AppCompatActivity {
         if (date == null) date = "";
         if (theme == null) theme = "Classic";
 
-        ivAvatar.setImageResource(imageRes);
+        for (int i = 0; i < avatarDrawables.length; i++) {
+            if (avatarDrawables[i] == imageRes) {
+                currentAvatarIndex = i;
+                break;
+            }
+        }
+
+        ivAvatar.setImageResource(avatarDrawables[currentAvatarIndex]);
+
+        btnPreviewPrev.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                currentAvatarIndex = (currentAvatarIndex - 1 + avatarDrawables.length) % avatarDrawables.length;
+                ivAvatar.setImageResource(avatarDrawables[currentAvatarIndex]);
+            }
+        });
+
+        btnPreviewNext.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                currentAvatarIndex = (currentAvatarIndex + 1) % avatarDrawables.length;
+                ivAvatar.setImageResource(avatarDrawables[currentAvatarIndex]);
+            }
+        });
         tvName.setText(name);
         tvStatus.setText("STATUS • " + theme + " • " + date);
 
